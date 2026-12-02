@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltSage AI — Interactive Electronics Book Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23070b14'/%3E%3Cpath d='M5 19h5l3-8 4 14 4-10 3 4h7' fill='none' stroke='%2300e5ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="url(#grad1)" stroke-width="2" fill="rgba(0,229,255,0.08)"/>
+            <path d="M6 19h5l3-8 4 14 4-10 3 4h5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="grad1" x1="2" y1="2" x2="34" y2="34">
+                <stop stop-color="#00E5FF"/>
+                <stop offset="1" stop-color="#10B981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VoltSage <span class="badge-accent">AI</span></div>
+          <div class="brand-sub">EDIO × SVCE • Fiore Textbooks + SymPy Symbolic Workbench</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="tutor">
+          <span class="tab-dot"></span> AI Book Tutor
+        </button>
+        <button class="nav-tab" data-tab="lab">
+          <span class="tab-dot"></span> Circuit &amp; SymPy Lab
+        </button>
+        <button class="nav-tab" data-tab="eval">
+          <span class="tab-dot"></span> Eval Benchmark
+        </button>
+        <button class="nav-tab" data-tab="quiz">
+          <span class="tab-dot"></span> Quick Quiz
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" id="index-status-pill" title="Indexed chunks across Fiore textbooks">
+          <span class="pulse-dot"></span>
+          <span id="index-status-text">Loading index...</span>
+        </div>
+        <button class="btn-ghost" id="btn-llm-settings" title="Configure optional LLM API key or run 100% offline">
+          <span id="llm-mode-label">Offline + SymPy</span>
+        </button>
+        <button class="btn-icon" id="btn-theme-toggle" title="Toggle Dark / Light Theme">☀</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: AI BOOK TUTOR + LIVE PDF INSPECTOR -->
+    <main class="tab-panel active" id="tab-tutor">
+      <div class="tutor-grid">
+        <!-- Left Chat & Pipeline X-Ray Pane -->
+        <section class="chat-pane card">
+          <div class="pane-toolbar">
+            <div class="toolbar-group">
+              <label class="field-inline">
+                <span>Source</span>
+                <select id="doc-filter">
+                  <option value="all">All Textbooks (3)</option>
+                  <option value="fiore_dc">Fiore: DC Circuit Analysis</option>
+                  <option value="fiore_semi">Fiore: Semiconductor Devices</option>
+                  <option value="ref_pack">Electronics Reference Pack</option>
+                </select>
+              </label>
+              <label class="field-inline">
+                <span>Retrieval</span>
+                <select id="retrieval-mode">
+                  <option value="hybrid_rerank">Hybrid (BGE + BM25 → RRF 15 → Rerank 5)</option>
+                  <option value="vector_only">Baseline (Vector-Only Top-5)</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn-ghost btn-sm" id="btn-clear-chat">Clear Chat</button>
+          </div>
+
+          <div class="prompt-chips" id="prompt-chips">
+            <button class="chip" data-q="A 9 V source drives a 1.5 kΩ resistor. Find the current and power dissipated.">⚡ Ohm's Law (9V, 1.5kΩ)</button>
+            <button class="chip" data-q="A 12 V voltage divider uses R1 = 2 kΩ and R2 = 4 kΩ. Find the unloaded output and the output with a 4 kΩ load.">🔀 Loaded Voltage Divider</button>
+            <button class="chip" data-q="A 5 V source charges a 10 kΩ resistor and 100 µF capacitor from zero. What is the time constant tau and capacitor voltage at 2 s?">⏱ RC Transient (τ &amp; 2s)</button>
+            <button class="chip" data-q="For a 5 V supply, a 2 V LED, and a target current of 10 mA, what series resistor and power rating are needed?">💡 LED Resistor Sizing</button>
+            <button class="chip" data-q="Compare the three diode circuit models (ideal, 0.7 V constant drop, and piecewise linear) in Semiconductor Devices.">🔌 3 Diode Models</button>
+            <button class="chip" data-q="Explain how to find the Thevenin equivalent voltage Eth and resistance Rth.">📐 Thevenin's Theorem</button>
+            <button class="chip" data-q="An inverting op-amp has Rin = 10 kΩ and Rf = 47 kΩ with Vin = 0.2 V. Find gain and output voltage.">🔺 Op-Amp Gain</button>
+            <button class="chip chip-warn" data-q="What is the recipe for chicken biryani?">🚫 Test Out-of-Scope Refusal</button>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="welcome-card">
+              <div class="welcome-badge">HYBRID RAG + SYMPY ENGINE READY</div>
+              <h2>Ask any question from James M. Fiore's Electronics Textbooks</h2>
+              <p>
+                Every answer is grounded in <strong>DC Electrical Circuit Analysis</strong>, <strong>Semiconductor Devices</strong>,
+                and the <strong>Electronics Reference Pack</strong>—with clickable PDF page verification,
+                a <strong>Top-15 → Top-5 Cross-Encoder X-Ray</strong>, and step-by-step <strong>SymPy</strong> numerical solving.
+              </p>
+              <div class="welcome-pillars">
+                <div class="pillar"><strong>1. Hybrid + Rerank</strong><span>BGE Dense + BM25 → RRF Top-15 → MiniLM Cross-Encoder Best-5</span></div>
+                <div class="pillar"><strong>2. SymPy Verified</strong><span>Exact SI-unit normalization, symbolic steps &amp; formula source citations</span></div>
+                <div class="pillar"><strong>3. Live PDF Proof</strong><span>Click any citation pill to inspect &amp; highlight the actual PDF page</span></div>
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-composer" id="chat-form">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Ask a textbook question or numerical problem (e.g., 'Find I and P for 12V across 3kΩ' or 'Explain Early voltage')..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary" id="btn-send">
+              <span>Ask VoltSage</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Right Live PDF Page & Evidence Inspector -->
+        <aside class="inspector-pane card">
+          <div class="inspector-header">
+            <div>
+              <div class="inspector-title">PDF Citation &amp; Evidence Inspector</div>
+              <div class="inspector-subtitle" id="inspector-doc-label">Click any citation pill or source chunk to inspect the PDF page</div>
+            </div>
+            <div class="inspector-view-toggle">
+              <button class="seg-btn active" data-view="pdf">PDF Page</button>
+              <button class="seg-btn" data-view="chunks">Top-5 Chunks</button>
+            </div>
+          </div>
+
+          <div class="inspector-body">
+            <!-- PDF Page Canvas View -->
+            <div class="inspector-view active" id="view-pdf">
+              <div class="pdf-nav-bar">
+                <button class="btn-ghost btn-sm" id="btn-prev-page" disabled>◀ Prev</button>
+                <span class="pdf-page-indicator" id="pdf-page-indicator">No page selected</span>
+                <button class="btn-ghost btn-sm" id="btn-next-page" disabled>Next ▶</button>
+              </div>
+              <div class="pdf-stage" id="pdf-stage">
+                <div class="pdf-placeholder">
+                  <div class="placeholder-icon">📄</div>
+                  <p>Ask a question or click any <strong>[Book, PDF p. X]</strong> citation badge to render the exact textbook page with highlighted evidence.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top-5 Chunks Evidence List -->
+            <div class="inspector-view" id="view-chunks">
+              <div class="chunks-list" id="chunks-list">
+                <div class="pdf-placeholder">
+                  <div class="placeholder-icon">🔍</div>
+                  <p>Retrieved Top-5 reranked textbook chunks will appear here with section metadata and relevance scores.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- TAB 2: INTERACTIVE CIRCUIT & SYMPY LAB -->
+    <main class="tab-panel" id="tab-lab">
+      <div class="lab-shell">
+        <div class="lab-sidebar card">
+          <h3>Interactive Circuit Sandboxes</h3>
+          <p class="muted">Adjust component sliders to compute exact SymPy solutions, inspect live schematics &amp; waveforms, and jump to the textbook formula page.</p>
+          <div class="lab-menu" id="lab-menu">
+            <button class="lab-item active" data-circuit="voltage_divider">
+              <strong>Voltage Divider</strong>
+              <span>Unloaded &amp; loaded R2 || RL</span>
+            </button>
+            <button class="lab-item" data-circuit="rc_timing">
+              <strong>RC Transient Lab</strong>
+              <span>Time constant τ &amp; exponential Vc(t)</span>
+            </button>
+            <button class="lab-item" data-circuit="led_resistor">
+              <strong>LED &amp; Diode Resistor</strong>
+              <span>Series R sizing &amp; power dissipation</span>
+            </button>
+            <button class="lab-item" data-circuit="op_amp">
+              <strong>Op-Amp Gain &amp; Rails</strong>
+              <span>Inverting / Non-inverting + clipping</span>
+            </button>
+            <button class="lab-item" data-circuit="bjt_bias">
+              <strong>BJT Voltage-Divider Bias</strong>
+              <span>Q-point V_B, I_C &amp; V_CE stability</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="lab-top-row">
+            <div class="card lab-schematic-card">
+              <div class="card-head">
+                <h3 id="lab-circuit-title">Voltage Divider Schematic</h3>
+                <span class="pill-cyan" id="lab-formula-cite">Loading citation...</span>
+              </div>
+              <div class="schematic-box" id="lab-schematic-svg"></div>
+              <div class="lab-sliders" id="lab-sliders"></div>
+            </div>
+
+            <div class="card lab-sympy-card">
+              <div class="card-head">
+                <h3>SymPy Exact Derivation &amp; Live Curve</h3>
+                <span class="pill-green">Symbolic Engine</span>
+              </div>
+              <div class="sympy-formula-box" id="lab-latex-box"></div>
+              <div class="sympy-kpis" id="lab-kpis"></div>
+              <div class="sympy-steps" id="lab-steps"></div>
+              <div class="lab-chart-box" id="lab-chart-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: EVALUATION BENCHMARK -->
+    <main class="tab-panel" id="tab-eval">
+      <div class="eval-shell">
+        <div class="eval-header card">
+          <div>
+            <h2>Baseline vs. Improved Retrieval Evaluation (15 Textbook Questions)</h2>
+            <p class="muted">
+              Compares <strong>Baseline Vector-Only (BGE + FAISS)</strong> against <strong>Improved Hybrid (FAISS + BM25 + RRF Top-15 + MiniLM Cross-Encoder Rerank Top-5)</strong>.
+              A hit counts when the expected supporting PDF page appears in the first 5 results (Hit@5).
+            </p>
+          </div>
+          <button class="btn-primary" id="btn-run-eval">▶ Run Live Benchmark</button>
+        </div>
+
+        <div class="eval-kpis" id="eval-kpis"></div>
+
+        <div class="eval-visual-row">
+          <div class="card eval-chart-card">
+            <h3>Hit@5 &amp; MRR@5 Comparison</h3>
+            <div id="eval-bar-chart"></div>
+          </div>
+          <div class="card eval-arch-card">
+            <h3>Retrieval Architecture Funnel</h3>
+            <div class="funnel-diagram">
+              <div class="funnel-step"><span>1,492 Chunks</span><small>Fiore DC + Semi + Ref Pack</small></div>
+              <div class="funnel-arrow">↓</div>
+              <div class="funnel-split">
+                <div class="funnel-box"><strong>Dense (FAISS BGE)</strong><small>Top-25 Semantic</small></div>
+                <div class="funnel-box"><strong>Lexical (BM25)</strong><small>Top-25 Exact Symbols</small></div>
+              </div>
+              <div class="funnel-arrow">↓</div>
+              <div class="funnel-step highlight"><span>RRF Fusion → Top 15 Candidates</span><small>Accent-folded + exercise penalty</small></div>
+              <div class="funnel-arrow">↓</div>
+              <div class="funnel-step success"><span>Cross-Encoder Reranker → Best 5</span><small>MiniLM-L-6-v2 + Evidence Gate</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card eval-table-card">
+          <h3>Per-Question Retrieval Breakdown</h3>
+          <div class="table-wrap">
+            <table class="eval-table" id="eval-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Topic</th>
+                  <th>Question</th>
+                  <th>Expected Pages</th>
+                  <th>Baseline (Vector-Only)</th>
+                  <th>Improved (Hybrid+Rerank)</th>
+                </tr>
+              </thead>
+              <tbody id="eval-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 4: QUICK QUIZ -->
+    <main class="tab-panel" id="tab-quiz">
+      <div class="quiz-shell">
+        <div class="card quiz-header">
+          <div>
+            <h2>Electronics Mastery Quiz (Textbook-Grounded)</h2>
+            <p class="muted">Test your fundamentals across Ohm's law, dividers, RC transients, diodes, BJTs, and op-amps—each verified against a textbook PDF page.</p>
+          </div>
+          <div class="quiz-score-box">
+            <span id="quiz-score-label">Score: 0 / 6</span>
+            <button class="btn-ghost btn-sm" id="btn-reset-quiz">Reset Quiz</button>
+          </div>
+        </div>
+        <div class="quiz-grid" id="quiz-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- LLM Settings Modal -->
+  <div class="modal-backdrop" id="llm-modal">
+    <div class="modal card">
+      <div class="modal-head">
+        <h3>Synthesis Engine Settings</h3>
+        <button class="btn-icon" id="btn-close-modal">✕</button>
+      </div>
+      <p class="muted">
+        VoltSage works <strong>100% offline out-of-the-box</strong> using grounded extractive synthesis + SymPy.
+        Optionally connect Gemini, OpenAI, Groq, or local Ollama for conversational LLM prose strictly grounded on the Top-5 reranked chunks.
+      </p>
+      <div class="modal-form">
+        <label>
+          <span>Provider</span>
+          <select id="cfg-provider">
+            <option value="none">Offline Grounded + SymPy (Zero API Key)</option>
+            <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+            <option value="ollama">Local Ollama (llama3.2)</option>
+          </select>
+        </label>
+        <label id="cfg-key-wrap">
+          <span>API Key (stored only in browser memory)</span>
+          <input type="password" id="cfg-api-key" placeholder="Paste API key if using cloud LLM..." />
+        </label>
+        <label>
+          <span>Custom Model Override (optional)</span>
+          <input type="text" id="cfg-model" placeholder="Leave blank for recommended default" />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-save-llm">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

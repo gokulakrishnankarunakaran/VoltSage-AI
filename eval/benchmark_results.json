@@ -1,0 +1,494 @@
+{
+  "status": "completed",
+  "num_questions": 15,
+  "summary": {
+    "baseline": {
+      "method": "Vector-Only (BGE-small + FAISS)",
+      "hits_at_5": 14,
+      "total": 15,
+      "hit_rate_at_5": 93.3,
+      "mrr_at_5": 0.783,
+      "avg_latency_ms": 21.7
+    },
+    "improved": {
+      "method": "Hybrid (FAISS + BM25 + RRF Top-15 + Cross-Encoder Reranker Top-5)",
+      "hits_at_5": 15,
+      "total": 15,
+      "hit_rate_at_5": 100.0,
+      "mrr_at_5": 0.836,
+      "avg_latency_ms": 711.1
+    },
+    "delta_hit_rate_pp": 6.7,
+    "delta_mrr": 0.053
+  },
+  "details": [
+    {
+      "id": "Q01",
+      "category": "DC Circuits",
+      "topic": "Ohm's Law (V=IR)",
+      "question": "According to James Fiore's DC Circuit Analysis textbook, what is Ohm's law (V = I * R) and how is it applied in a simple series circuit?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        79,
+        80,
+        82
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "DC p.79",
+        "DC p.138",
+        "DC p.143",
+        "DC p.83",
+        "DC p.96"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "DC p.79",
+        "DC p.4",
+        "DC p.143",
+        "DC p.96",
+        "DC p.149"
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "DC Circuits",
+      "topic": "Resistor Color Code",
+      "question": "How are the resistor color code bands decoded including tolerance and multiplier?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        54,
+        55,
+        56
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "DC p.55",
+        "DC p.55",
+        "DC p.54",
+        "DC p.54",
+        "DC p.56"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "DC p.55",
+        "DC p.56",
+        "DC p.55",
+        "DC p.54",
+        "DC p.54"
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "DC Circuits",
+      "topic": "Voltage Divider Rule",
+      "question": "How does the Voltage Divider Rule (VDR) calculate voltage drops in a series resistive circuit?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        82,
+        83,
+        84,
+        85
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "DC p.82",
+        "DC p.96",
+        "DC p.144",
+        "DC p.91",
+        "DC p.83"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "DC p.82",
+        "DC p.96",
+        "DC p.146",
+        "DC p.144",
+        "DC p.91"
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "DC Circuits",
+      "topic": "KCL & Current Divider",
+      "question": "State Kirchhoff's Current Law (KCL) and the Current Divider Rule (CDR) for parallel branches.",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "DC p.115",
+        "DC p.115",
+        "DC p.117",
+        "DC p.127",
+        "DC p.116"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "DC p.115",
+        "DC p.117",
+        "DC p.116",
+        "DC p.115",
+        "DC p.118"
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "Network Theorems",
+      "topic": "Superposition Theorem",
+      "question": "What are the steps of the Superposition Theorem for multi-source DC linear circuits?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        177,
+        178,
+        179,
+        180
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 2,
+      "baseline_top_pages": [
+        "DC p.197",
+        "DC p.177",
+        "DC p.180",
+        "DC p.170",
+        "DC p.178"
+      ],
+      "improved_hit": true,
+      "improved_rank": 2,
+      "improved_top_pages": [
+        "DC p.197",
+        "DC p.177",
+        "DC p.180",
+        "DC p.177",
+        "DC p.178"
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "Network Theorems",
+      "topic": "Thevenin's Theorem",
+      "question": "How do you find the Thevenin equivalent voltage Eth and resistance Rth of a linear network?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "DC p.181",
+        "DC p.183",
+        "DC p.182",
+        "DC p.181",
+        "DC p.186"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "DC p.181",
+        "DC p.181",
+        "DC p.183",
+        "DC p.182",
+        "DC p.186"
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "Network Theorems",
+      "topic": "Norton's Theorem",
+      "question": "How does Norton's Theorem convert a circuit into an equivalent current source In and parallel resistance Rn?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        187,
+        188,
+        189,
+        190
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "DC p.187",
+        "DC p.187",
+        "DC p.198",
+        "DC p.170",
+        "DC p.197"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "DC p.187",
+        "DC p.198",
+        "DC p.186",
+        "DC p.172",
+        "DC p.175"
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "Transients",
+      "topic": "RC Transient & Tau",
+      "question": "In an RC circuit transient response, what is the time constant tau and how many time constants reach steady state?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        275,
+        276,
+        277,
+        278,
+        279
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "DC p.279",
+        "DC p.280",
+        "DC p.313",
+        "DC p.275",
+        "DC p.281"
+      ],
+      "improved_hit": true,
+      "improved_rank": 2,
+      "improved_top_pages": [
+        "DC p.280",
+        "DC p.275",
+        "DC p.277",
+        "DC p.279",
+        "DC p.278"
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "Diodes",
+      "topic": "Shockley Equation",
+      "question": "What is the Shockley diode equation and how do temperature and reverse saturation current Is affect it?",
+      "expected_doc_id": "fiore_semi",
+      "expected_pages": [
+        32,
+        33,
+        34
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "Semiconductor p.32",
+        "Semiconductor p.34",
+        "Semiconductor p.160",
+        "Semiconductor p.33",
+        "Semiconductor p.55"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "Semiconductor p.34",
+        "Semiconductor p.160",
+        "Semiconductor p.32",
+        "Semiconductor p.33",
+        "Semiconductor p.55"
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "Diodes",
+      "topic": "Diode Circuit Models",
+      "question": "Compare the three diode circuit models (ideal, constant voltage drop 0.7 V, and piecewise linear with bulk resistance).",
+      "expected_doc_id": "fiore_semi",
+      "expected_pages": [
+        39,
+        40,
+        41
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 2,
+      "baseline_top_pages": [
+        "Semiconductor p.43",
+        "Semiconductor p.40",
+        "Semiconductor p.42",
+        "Reference p.5",
+        "Semiconductor p.45"
+      ],
+      "improved_hit": true,
+      "improved_rank": 5,
+      "improved_top_pages": [
+        "Semiconductor p.43",
+        "Semiconductor p.44",
+        "Semiconductor p.42",
+        "Semiconductor p.42",
+        "Semiconductor p.39"
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "Diodes",
+      "topic": "Zener Voltage Regulation",
+      "question": "How does a Zener diode maintain voltage regulation in reverse breakdown?",
+      "expected_doc_id": "fiore_semi",
+      "expected_pages": [
+        47,
+        48,
+        49,
+        78,
+        79,
+        80
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "Semiconductor p.78",
+        "Semiconductor p.111",
+        "Semiconductor p.47",
+        "Semiconductor p.78",
+        "Semiconductor p.56"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "Semiconductor p.78",
+        "Semiconductor p.78",
+        "Semiconductor p.49",
+        "Semiconductor p.47",
+        "Semiconductor p.111"
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "BJTs",
+      "topic": "Early Voltage (VA)",
+      "question": "What is the Early voltage VA on BJT collector characteristic curves and how does it relate to output impedance?",
+      "expected_doc_id": "fiore_semi",
+      "expected_pages": [
+        97,
+        98
+      ],
+      "baseline_hit": false,
+      "baseline_rank": null,
+      "baseline_top_pages": [
+        "Semiconductor p.399",
+        "Semiconductor p.96",
+        "Semiconductor p.384",
+        "Semiconductor p.95",
+        "Semiconductor p.385"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "Semiconductor p.97",
+        "Semiconductor p.399",
+        "Semiconductor p.175",
+        "Semiconductor p.97",
+        "Semiconductor p.96"
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "Power Amplifiers",
+      "topic": "Class A Load Line",
+      "question": "What defines Class A amplifier operation, Q-point placement on the DC/AC load line, and maximum efficiency?",
+      "expected_doc_id": "fiore_semi",
+      "expected_pages": [
+        200,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 4,
+      "baseline_top_pages": [
+        "Semiconductor p.199",
+        "Semiconductor p.243",
+        "Semiconductor p.226",
+        "Semiconductor p.200",
+        "Semiconductor p.205"
+      ],
+      "improved_hit": true,
+      "improved_rank": 3,
+      "improved_top_pages": [
+        "Semiconductor p.226",
+        "Semiconductor p.203",
+        "Semiconductor p.205",
+        "Semiconductor p.243",
+        "Semiconductor p.200"
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "FETs",
+      "topic": "JFET Pinch-Off",
+      "question": "What is the pinch-off voltage Vp in a JFET and how does the depletion region control drain current Id?",
+      "expected_doc_id": "fiore_semi",
+      "expected_pages": [
+        267,
+        268,
+        269,
+        270
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 1,
+      "baseline_top_pages": [
+        "Semiconductor p.268",
+        "Semiconductor p.269",
+        "Semiconductor p.327",
+        "Semiconductor p.268",
+        "Semiconductor p.267"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "Semiconductor p.268",
+        "Semiconductor p.269",
+        "Semiconductor p.268",
+        "Semiconductor p.327",
+        "Semiconductor p.267"
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "Network Theorems",
+      "topic": "Max Power Transfer",
+      "question": "What does the Maximum Power Transfer Theorem state for load resistance RL relative to Thevenin resistance Rth?",
+      "expected_doc_id": "fiore_dc",
+      "expected_pages": [
+        188,
+        189,
+        190
+      ],
+      "baseline_hit": true,
+      "baseline_rank": 2,
+      "baseline_top_pages": [
+        "DC p.198",
+        "DC p.190",
+        "DC p.188",
+        "DC p.190",
+        "DC p.188"
+      ],
+      "improved_hit": true,
+      "improved_rank": 1,
+      "improved_top_pages": [
+        "DC p.190",
+        "DC p.190",
+        "DC p.188",
+        "DC p.198",
+        "DC p.188"
+      ]
+    }
+  ]
+}

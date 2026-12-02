@@ -1,0 +1,25 @@
+# Keep textbook & challenge PDFs out of the repository (required by challenge brief)
+*.pdf
+pdfs/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Generated vector/BM25 indices & chunk artifacts (rebuilt via ingest.py)
+data/
+!data/.gitkeep
+
+# Secrets & local env
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
